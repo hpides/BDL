@@ -81,4 +81,4 @@ Submit the following files packaged into a zip file named `task05.zip`:
 
 #### Presentation
 
-For each gion, we rotate and document the students representing the groups so every student gets her/his turn in the course of the semester.
+For each group, we rotate and document the students representing the groups so every student gets her/his turn in the course of the semester.
