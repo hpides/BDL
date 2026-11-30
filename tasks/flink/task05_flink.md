@@ -5,7 +5,7 @@ The fifth task is to process a large real-world dataset with Flink. You will wor
 ### Data Preparation
 
 1. There are thirteen elements in each event, e.g, **sid, ts, x, y, z, |v|, |a|, vx, vy, vz, ax, ay, az**. The **sid** is the player-id and the **ts** is the time. The timestamp is calculated as **ts / (1000 * 1000 * 1000)**. Let the center point of the field be (0,0,0) and **(x,y,z)** is the position of the player in mm. When **x** is negative, the player is at the left half of the field otherwise at the right. The **|v|** is the instant speed of the player and **|v|** is the acceleration. The speed is calculated as **|v| / (1000 * 1000)**. Also, *vx, vy, vz* and *ax, ay, az* describe the direction of speed and acceleration, respectively. Furthermore, all events in dataset are in order.
-2. Download and unpack the full-game and full-game-by-player datasets. The dataset is about 4 GB, so this may take a while. Both datasets have the same data, and splitting the first dataset(full-game) by id gives the second dataset(full-game-by-player). Your ZIP tool of choice may vary.
+2. Download and unpack the full-game and full-game-by-player datasets. The full dataset is about 4 GB, and is available at the following link: https://nextcloud.hpi.de/s/qTx8wbgLMd4SBSp. Splitting the full-game dataset by id gives the full-game-by-player dataset. You can access the filtered data here: https://nextcloud.hpi.de/s/TknjgpgqLFayWsM. The access password is shown on the lecture slides. Your ZIP tool of choice may vary.
 
 ```
 [...]
