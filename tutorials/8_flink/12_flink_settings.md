@@ -25,6 +25,9 @@ rest.address: node01
 rest.bind-address: node01
 
 [...]
+
+classloader:
+  check-leaked-classloader: false
 ```
 Don't forget to comment out the corresponding lines in already existing settings.
 
@@ -43,6 +46,10 @@ rest.port: 8081
 rest.address: node01
 rest.bind-address: node01
 [...]
+
+classloader:
+  check-leaked-classloader: false
+
 ```
 
 
