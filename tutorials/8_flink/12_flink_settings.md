@@ -11,7 +11,7 @@ sudo nano /opt/flink/conf/config.yaml
 
 Set the following parameters on all nodes. 
 
-flink-conf.yaml:
+/opt/flink/conf/config.yaml:
 ```bash
 [...]
 
@@ -33,7 +33,7 @@ Don't forget to comment out the corresponding lines in already existing settings
 
 **Important: The config-file on node02 will look like this:**
 ```
-flink-conf.yaml:
+/opt/flink/conf/config.yaml:
 ```
 ```bash
 [...]
