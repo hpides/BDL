@@ -1,6 +1,6 @@
-## Task 5 - Flink
+## Task 4 - Flink
 
-The fifth task is to process a large real-world dataset with Flink. You will work on the sensor data from several wireless sensors embedded in the shoes used during a soccer match and the dataset spans the whole duration of this game.  The goal of the tasks is to get familiar with Flink and use Grafana to monitor Flink. In this task, you will setup Flink and Grafana in your cluster and then build windows to process queries.
+The fourth task is to process a large real-world dataset with Flink. You will work on the sensor data from several wireless sensors embedded in the shoes used during a soccer match and the dataset spans the whole duration of this game.  The goal of the tasks is to get familiar with Flink and use Grafana to monitor Flink. In this task, you will setup Flink and Grafana in your cluster and then build windows to process queries.
 
 ### Data Preparation
 
