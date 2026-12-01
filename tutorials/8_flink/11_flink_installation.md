@@ -19,11 +19,7 @@ The Flink version we are going to install will need Java 11 (or 17). If not inst
   OpenJDK Runtime Environment Temurin-11.0.33.1+1 (build 11.0.33.1+1)  
   OpenJDK 64-Bit Server VM Temurin-11.0.33.1+1 (build 11.0.33.1+1, mixed mode)
   ```
-  Adapt the Java path by adding:
-  ```
-	nano /opt/flink/conf/config.yaml
-	env.java.home: /opt/java/jdk-11
-  ```
+
 
 ### Flink Installation
 ssh into the node and run the following commands.
@@ -52,6 +48,11 @@ export JAVA_TOOL_OPTIONS="-XX:+UnlockExperimentalVMOptions -XX:+UseG1GC"
 
 ```bash
 source ~/.environment_variables
+```
+Adapt the Java path by adding:
+```
+nano /opt/flink/conf/config.yaml
+env.java.home: /opt/java/jdk-11
 ```
 
 Verify the Flink installation with `flink --version`
