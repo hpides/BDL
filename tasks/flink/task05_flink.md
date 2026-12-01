@@ -68,7 +68,6 @@ For the fifth task, you can collect two bonus points:
 \- Efficiently process 3 concurrent queries: output the average speed of soccer player 23 for every 5 min, 10 min, and 20 min. Report your results and artifacts in the files `task05_bonus01.*`. (Sliding Window)  
 \- Setup influxdb and Grafana to monitor Flink results. Report the screenshot of the dashboard page in the file `task05_bonus02.*`. Refer to https://github.com/apache/bahir-flink/tree/master/flink-connector-influxdb2.
 
-Oscon Demo
 
 #### Submission
 
