@@ -79,7 +79,7 @@ Similar to the above command, you can use the delete (`del`) operation with the 
 
 ### Benchmark Tool
 
-With the benchmark tool, we will measure different workloads with different etcd cluster configurations. For using the benchmark tool, navigate to `/opt/etcd-main`, which you prepared while following the tutorial.
+With the benchmark tool, we will measure different workloads with different etcd cluster configurations. For using the benchmark tool, navigate to `/opt/etcd-src`, which you prepared while following the tutorial.
 
 For an etcd server, the default database size is 2 GiB. You can control the maximum size with the `quota-backend-bytes` parameter in the configuration file. For each server node, set the database size to 8 GiB (`8589934592`).
 
