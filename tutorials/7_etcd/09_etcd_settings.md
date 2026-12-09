@@ -117,7 +117,7 @@ peer-transport-security:
 self-signed-cert-validity: 1
 
 # Log level: 'debug', 'info', 'warn', 'error', 'panic', or 'fatal'.
-log-level: info
+log-level: error
 
 logger: zap
 
