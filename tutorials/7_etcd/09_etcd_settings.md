@@ -2,17 +2,18 @@
 
 ## Setting Up an etcd Cluster
 
-We want to set up an etcd cluster running on nodes { `node02`, `node03`}. Therefore, steps relevant for setting up one etcd server instance need to be performed on each node of the set { `node02`, `node03`}.
+We want to set up an etcd cluster running on nodes { `node01`, `node02`}. Therefore, steps relevant for setting up one etcd server instance need to be performed on both nodes { `node01`, `node02`}.
 
-First, we create a config file that sets up our etcd cluster on nodes { `node02`, `node03`}. Therefore, create the file `/opt/etcd/etcd.conf.yml` with the following content. Make sure to replace `<node ip>` with the IP address of the node and `<node hostname>` with the name of the node, e.g. `node02`.
+First, we create a config file that sets up our etcd cluster on nodes { `node01`, `node02`}. Therefore, create the file `/opt/etcd/etcd.conf.yml` with the following content. Make sure to replace `<node ip>` with the IP address of the node and `<instance name>` with a semantic name, e.g., `instance01` on `node01`.
+In `initial-cluster`, list all cluster members: replace `<instance name 1>`/`<node ip 1>` and `<instance name 2>`/`<node ip 2>` with the names and IP addresses of both nodes. This line must be identical on both nodes, and each node's `name` must appear in it.
 
 `etcd.conf.yml`:
 
-```bash
+```yaml
 # This is the configuration file for the etcd server.
 
 # Human-readable name for this member.
-name: '<node hostname>'
+name: '<instance name>'
 
 # Path to the data directory.
 data-dir: /opt/etcd/tmp
@@ -56,99 +57,88 @@ initial-advertise-peer-urls: http://<node ip>:2380
 # The URLs needed to be a comma-separated list.
 advertise-client-urls: http://<node ip>:2379
 
-# Discovery URL used to bootstrap the cluster.
-discovery:
-
-# Valid values include 'exit', 'proxy'
-discovery-fallback: 'proxy'
-
-# HTTP proxy to use for traffic to discovery service.
-discovery-proxy:
-
 # DNS domain used to bootstrap initial cluster.
 discovery-srv:
 
-# Initial cluster configuration for bootstrapping.
-initial-cluster: node02=http://10.0.0.2:2380,node03=http://10.0.0.3:2380
+# Comma separated string of initial cluster configuration for bootstrapping.
+initial-cluster: <instance name 1>=http://<node ip 1>:2380,<instance name 2>=http://<node ip 2>:2380
 
 # Initial cluster token for the etcd cluster during bootstrap.
 initial-cluster-token: 'etcd-cluster'
 
+# Initial cluster state ('new' or 'existing').
+initial-cluster-state: 'new'
+
 # Reject reconfiguration requests that would cause quorum loss.
 strict-reconfig-check: false
-
-# Accept etcd V2 client requests
-enable-v2: true
 
 # Enable runtime profiling data via HTTP server
 enable-pprof: true
 
-# Valid values include 'on', 'readonly', 'off'
-proxy: 'off'
-
-# Time (in milliseconds) an endpoint will be held in a failed state.
-proxy-failure-wait: 5000
-
-# Time (in milliseconds) of the endpoints refresh interval.
-proxy-refresh-interval: 30000
-
-# Time (in milliseconds) for a dial to timeout.
-proxy-dial-timeout: 1000
-
-# Time (in milliseconds) for a write to timeout.
-proxy-write-timeout: 5000
-
-# Time (in milliseconds) for a read to timeout.
-proxy-read-timeout: 0
-
 client-transport-security:
-    # Path to the client server TLS cert file.
-    cert-file:
+  # Path to the client server TLS cert file.
+  cert-file:
 
-    # Path to the client server TLS key file.
-    key-file:
+  # Path to the client server TLS key file.
+  key-file:
 
-    # Enable client cert authentication.
-    client-cert-auth: false
+  # Enable client cert authentication.
+  client-cert-auth: false
 
-    # Path to the client server TLS trusted CA cert file.
-    trusted-ca-file:
+  # Path to the client server TLS trusted CA cert file.
+  trusted-ca-file:
 
-    # Client TLS using generated certificates
-    auto-tls: false
+  # Client TLS using generated certificates
+  auto-tls: false
 
 peer-transport-security:
-    # Path to the peer server TLS cert file.
-    cert-file:
+  # Path to the peer server TLS cert file.
+  cert-file:
 
-    # Path to the peer server TLS key file.
-    key-file:
+  # Path to the peer server TLS key file.
+  key-file:
 
-    # Enable peer client cert authentication.
-    client-cert-auth: false
+  # Enable peer client cert authentication.
+  client-cert-auth: false
 
-    # Path to the peer server TLS trusted CA cert file.
-    trusted-ca-file:
+  # Path to the peer server TLS trusted CA cert file.
+  trusted-ca-file:
 
-    # Peer TLS using generated certificates.
-    auto-tls: false
+  # Peer TLS using generated certificates.
+  auto-tls: false
 
-# Enable debug-level logging for etcd.
-debug: false
+  # Allowed CN for inter peer authentication.
+  allowed-cn:
+
+  # Allowed TLS hostname for inter peer authentication.
+  allowed-hostname:
+
+# The validity period of the self-signed certificate, the unit is year.
+self-signed-cert-validity: 1
+
+# Log level: 'debug', 'info', 'warn', 'error', 'panic', or 'fatal'.
+log-level: info
 
 logger: zap
 
 # Specify 'stdout' or 'stderr' to skip journald logging even when running under systemd.
 log-outputs: [stderr]
 
-# Configures log level. Only supports 'debug', 'info', 'warn', 'error', 'panic', or 'fatal'.
-log-level: 'error'
-
 # Force to create a new one member cluster.
 force-new-cluster: false
 
 auto-compaction-mode: periodic
 auto-compaction-retention: "1"
+
+# Limit etcd to a specific set of tls cipher suites
+cipher-suites: [
+  TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,
+  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+]
+
+# Limit etcd to specific TLS protocol versions
+tls-min-version: 'TLS1.2'
+tls-max-version: 'TLS1.3'
 ```
 
 Start the etcd server with the following command.
@@ -157,25 +147,27 @@ Start the etcd server with the following command.
 etcd --config-file /opt/etcd/etcd.conf.yml
 ```
 
-Assuming everything is configured correctly and the server will not crash, this command will not automatically terminate. Therefore, you will not be able to interact with the corresponding bash session anymore unless you terminate the command. Also note that the server in each session shuts down when you close the session. Feel free to run the command in background. For this tutorial, it is sufficient to run it in foreground.
+Assuming everything is configured correctly and the server will not crash, this command will not automatically terminate. Therefore, you will not be able to interact with the corresponding bash session anymore unless you terminate the command. Also note that the server in each session shuts down when you close the session. Feel free to run the command in background (or a `tmux` session). For this tutorial, it is sufficient to run it in foreground.
 
-Start a new bash session on Pi `node02` and add a key-value pair and query the data afterward.
+Start etcd on both nodes. The cluster becomes available once both members are running.
+
+Start a new bash session on Pi `node01` and add a key-value pair and query the data afterward.
 
 ```bash
 etcdctl put helloWorld "Hello world!"
 etcdctl get helloWorld
 ```
 
-Start a new bash session on Pi `node03` and query the key-value pair added on `node02` before.
+Start a new bash session on Pi `node02` and query the key-value pair added on `node01` before.
 
 ```bash
 etcdctl get helloWorld
 ```
 
-ssh into `node01` of the physical Pi cluster. An etcd client from this node now shall run requests against the etcd cluster running on {`node02`, `node03`}. Per default, `etcdctl` sends requests to an etcd server running on the local host. However, `--endpoints` allows specifying other endpoints. With the following command, the client will send requests to the etcd cluster's servers running on { `node02` , `node03`}.
+ssh into `node05` of the physical Pi cluster. An etcd client from this node now shall run requests against the etcd cluster running on {`node01`, `node02`}. Per default, `etcdctl` sends requests to an etcd server running on the local host. However, `--endpoints` allows specifying other endpoints. With the following command, the client will send requests to the etcd cluster's servers running on { `node01` , `node02`}.
 
 Run the following command to retrieve the data of the previously added key-value pair.
 
 ```bash
-etcdctl --endpoints=10.0.0.2:2379,10.0.0.3:2379 get helloWorld
+etcdctl --endpoints=10.0.0.1:2379,10.0.0.2:2379 get helloWorld
 ```
