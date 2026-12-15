@@ -5,9 +5,9 @@ The task is to benchmark etcd. This is an opportunity to (1) get familiar with u
 ### Submission Info
 
 Submit the following files packaged into a zip file named `group<groupID>-task05.zip`:
-\- `task05.txt`
-\- optional: `task05_bonus01.txt`
-\- optional: `task05_bonus02.txt`
+- `task05.txt`
+- optional: `task05_bonus01.txt`
+- optional: `task05_bonus02.txt`
 
 When adding answers, e.g., command outputs, to the submission documents, please make sure that you add a descriptive title or description so that it is clear what subtask your answers/output corresponds to. For example, add the subtask title above your answer/output. If multiple answers are required in one subtask, for example, the results of different benchmark configurations, add enough context to clarify how the results were generated. Add the different flags or executed commands to the submission document for different benchmark configurations.
 
